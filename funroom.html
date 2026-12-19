@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Fun Room</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75'>🌙</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Figtree:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/funroom.css">
+</head>
+<body class="rose-gold">
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <header class="fun-hero">
+    <h1 class="script fun-title letters" data-text="title"></h1>
+    <p class="fun-intro" data-text="intro"></p>
+  </header>
+
+  <main>
+    <!-- Gift box -->
+    <section class="room gift-room">
+      <h2 data-text="giftTitle"></h2>
+      <p class="hint" data-text="giftHint"></p>
+      <button class="gift" aria-label="Open the gift">
+        <span class="beams"></span><span class="lid"></span><span class="box"></span>
+      </button>
+      <div class="reveal-box gift-reveal"></div>
+    </section>
+
+    <!-- Balloon game -->
+    <section class="room game-room">
+      <h2 data-text="gameTitle"></h2>
+      <div class="hud"></div>
+      <div class="arena">
+        <div class="arena-panel">
+          <p class="result" data-text="gameRules"></p>
+          <button class="btn game-btn" data-text="gameBtn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden stars -->
+    <section class="room">
+      <h2 data-text="hiddenTitle"></h2>
+      <p class="hint" data-text="hiddenHint"></p>
+      <span class="found-count"></span>
+      <div><button class="btn hint-btn" data-text="hintBtn"></button></div>
+      <div class="reveal-box hidden-reveal"></div>
+    </section>
+
+    <div class="fun-next"><a class="btn" href="final.html" data-text="next"></a></div>
+  </main>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/funroom.js"></script>
+</body>
+</html>

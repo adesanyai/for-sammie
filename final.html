@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Last Surprise</title>
+   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75'>🌙</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Figtree:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/final.css">
+</head>
+<body class="rose-gold">
+  <div class="aurora"><span></span><span></span><span></span></div>
+  <div class="shade"></div>
+  <canvas class="word" aria-hidden="true"></canvas>
+
+  <!-- PART 1: the quiet start -->
+  <main class="final-start">
+    <p class="final-intro" data-text="intro"></p>
+    <div><button class="btn ready" data-text="start"></button></div>
+  </main>
+
+  <!-- PART 2: the reveal -->
+  <section class="finale" aria-live="polite">
+    <h1 class="script final-name letters"></h1>
+    <div class="halo">
+      <div class="rays"></div>
+      <div class="portrait">
+        <span aria-hidden="true">🌸</span><small></small>
+        <img alt="Sammie" onerror="this.remove()">
+      </div>
+    </div>
+    <div class="truths"></div>
+    <p class="late happy-line" style="--d:7s" data-text="happy"></p>
+    <p class="late sign" style="--d:8.4s"></p>
+    <div class="late final-actions" style="--d:9s">
+      <button class="btn replay" data-text="replay"></button>
+      <a class="btn ghost" href="index.html" data-text="home"></a>
+    </div>
+  </section>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/final.js"></script>
+</body>
+</html>

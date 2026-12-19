@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For Samiat</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75'>🌙</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Figtree:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/invitation.css">
+</head>
+<body class="rose-gold">
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <!-- PART 1: intro — gold mandala rolls across with her name -->
+  <div class="intro" aria-hidden="true">
+    <div class="roller">
+      <div class="mandala"></div>
+      <h2 class="script name letters"></h2>
+    </div>
+    
+  </div>
+
+  <!-- PART 2: the sealed envelope -->
+  <main class="stage">
+    <p class="teaser" data-text="teaser"></p>
+    <div class="env-wrap">
+      <div class="rise">
+        <div class="envelope">
+          <div class="env-back"></div>
+          <div class="env-card">S</div>
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <button class="seal" aria-label="Break the seal and open the invitation">S</button>
+        </div>
+      </div>
+    </div>
+    <p class="tap-hint" data-text="hint"></p>
+  </main>
+
+  <!-- PART 3: the invitation card -->
+  <section class="invite" aria-live="polite">
+    <div class="invite-card">
+      <div class="crescent">☾</div>
+      <p class="invited" data-text="invited"></p>
+      <h1 class="script name letters"></h1>
+      <p class="title" data-text="title"></p>
+      <div class="count">
+        <div><b>00</b><small>days</small></div>
+        <div><b>00</b><small>hours</small></div>
+        <div><b>00</b><small>mins</small></div>
+        <div><b>00</b><small>secs</small></div>
+      </div>
+      <p class="count-label" data-text="countLabel"></p>
+      <a class="btn" id="enterBtn" data-text="enter"></a>
+      <p class="lock-note" data-text="lockNote"></p>
+    </div>
+  </section>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/invitation.js"></script>
+</body>
+</html>

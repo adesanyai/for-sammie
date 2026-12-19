@@ -1,0 +1,106 @@
+/* ============ INVITATION PAGE ============ */
+.stage { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center;
+         justify-content: center; padding: 5rem 1rem 2rem; text-align: center; overflow: hidden; }
+
+/* "Something sealed" + "Tap the seal" — same font & rose colour as the envelope */
+.teaser, .tap-hint { font: italic 400 clamp(1.4rem, 4.5vw, 2rem) var(--serif); color: #f3c9cc;
+                     text-shadow: 0 0 20px #d48c9866; opacity: 0; }
+.teaser { margin-bottom: 2.5rem; animation: fadeIn 1.5s 6s forwards; }
+.tap-hint { margin-top: 2.5rem; animation: fadeIn 1s 7s forwards, breathe 2.4s 8s ease-in-out infinite; }
+.opened .teaser, .opened .tap-hint { animation: none; }
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes breathe { 50% { opacity: .4; } }
+
+/* --- INTRO: gold mandala rolls in, pauses, rolls out --- */
+.intro { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 10; overflow: hidden; }
+.roller { position: relative; width: min(80vw, 520px); aspect-ratio: 1; display: grid; place-items: center;
+          animation: roll 5.5s cubic-bezier(.45,0,.25,1) forwards; }
+.roller .mandala { width: 100%; animation: none; }
+.roller .name { font-size: clamp(2.2rem, 9vw, 4rem); }
+@keyframes roll {
+  0%      { transform: translateX(-110vw) rotate(-720deg); }
+  35%, 65% { transform: translateX(0) rotate(0); }
+  100%    { transform: translateX(110vw) rotate(720deg); }
+}
+
+/* --- ENVELOPE: rises from below after the intro --- */
+.env-wrap { perspective: 1200px; transition: opacity 1s, transform 1s; }
+.rise { opacity: 0; transform: translateY(60vh); animation: riseUp 1.6s 5.2s cubic-bezier(.2,.9,.3,1) forwards; }
+@keyframes riseUp { to { opacity: 1; transform: none; } }
+.envelope { position: relative; width: min(86vw, 420px); aspect-ratio: 1.5; animation: float 5s 7s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-12px) rotate(-1deg); } }
+.env-back, .env-front, .env-flap { position: absolute; inset: 0; border-radius: 6px; }
+.env-back { background: linear-gradient(160deg, #e9b8bd, #c97f8c); box-shadow: 0 30px 60px #0009, 0 0 70px #d48c9866; }
+.env-card { position: absolute; z-index: 2; left: 7%; right: 7%; top: 8%; height: 84%; border-radius: 4px;
+            display: grid; place-items: center; background: var(--cream); color: var(--rose); font: 700 2.4rem var(--script);
+            transition: transform 1.2s cubic-bezier(.3,.8,.3,1) .6s; }
+.env-front { z-index: 3; background: linear-gradient(200deg, #f3c9cc, #d9939e);
+             clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); }
+.env-flap { z-index: 4; height: 62%; background: linear-gradient(180deg, #f7d3d6, #dc9aa4);
+            clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top;
+            transition: transform .9s cubic-bezier(.5,0,.3,1), z-index 0s .45s; }
+.seal { position: absolute; z-index: 5; left: 50%; top: 62%; translate: -50% -50%;
+        width: clamp(66px, 18vw, 88px); aspect-ratio: 1; border: 0; border-radius: 50%; cursor: pointer;
+        background: radial-gradient(circle at 35% 30%, #e47a8a, #9e2f45 60%, #6d1a2c);
+        box-shadow: 0 0 0 4px #9e2f45aa, 0 6px 16px #0007, inset 0 -4px 8px #0005, 0 0 30px #d48c98aa;
+        font: 700 clamp(1.6rem, 5vw, 2.2rem) var(--script); color: #f2c4b0; text-shadow: 0 1px 0 #5a1020;
+        animation: pulse 2.4s ease-in-out infinite; transition: transform .6s, opacity .6s; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 4px #9e2f45aa, 0 6px 16px #0007, inset 0 -4px 8px #0005, 0 0 60px #f2c4b0; } }
+
+/* --- opening sequence --- */
+.opened .seal { transform: scale(1.7) rotate(25deg); opacity: 0; pointer-events: none; }
+.opened .envelope { animation: none; }
+.opened .env-flap { transform: rotateX(180deg); z-index: 1; }
+.opened .env-card { transform: translateY(-75%); }
+.revealed .env-wrap { opacity: 0; transform: scale(.6) translateY(80px); pointer-events: none; }
+
+/* --- ARCH INVITATION CARD --- */
+.invite { position: fixed; inset: 0; display: grid; place-items: center; padding: 5rem 1rem 2rem;
+          opacity: 0; visibility: hidden; transition: opacity 1.2s, visibility 1.2s; overflow-y: auto; }
+.revealed .invite { opacity: 1; visibility: visible; }
+.invite-card { width: 100%; max-width: 500px; text-align: center; border-radius: 250px 250px 18px 18px;
+  padding: clamp(3rem, 9vw, 4.5rem) clamp(1.2rem, 5vw, 3rem) clamp(2rem, 6vw, 3rem);
+  background: linear-gradient(180deg, #2a2470cc, #0a1033f0); border: 1px solid #e9c98b88;
+  box-shadow: 0 0 0 8px #0a103366, 0 0 0 9px #e9c98b33, 0 30px 90px #000b, 0 0 80px #d48c9833;
+  backdrop-filter: blur(8px); transform: scale(.85) translateY(40px); transition: transform 1.4s cubic-bezier(.2,.8,.2,1); }
+.revealed .invite-card { transform: none; }
+.crescent { font-size: 2rem; color: var(--gold); text-shadow: 0 0 20px var(--gold); }
+.invited, .title { font: italic 400 clamp(1.15rem, 3.6vw, 1.5rem) var(--serif); color: var(--blush); }
+.invite .name { font-size: clamp(2.4rem, 11vw, 4.2rem); margin: .3rem 0; }
+.count { display: flex; justify-content: center; gap: clamp(.4rem, 2.5vw, 1rem); margin: 1.8rem 0 .5rem; }
+.count div { min-width: 4rem; padding: .7rem .3rem; border: 1px solid #e9c98b55; border-radius: 12px; background: #ffffff0a; }
+.count b { display: block; font: 600 clamp(1.5rem, 6vw, 2.3rem) var(--serif); color: var(--gold); }
+.count small { font-size: .75rem; color: var(--blush); }
+.count-label { color: var(--cream); opacity: .8; margin-bottom: 2rem; }
+.count-label.big { font: 700 clamp(1.3rem, 5vw, 1.8rem) var(--script); color: var(--gold); opacity: 1; margin-top: 1.5rem; }
+
+/* --- locked button --- */
+.btn.locked { opacity: .5; cursor: not-allowed; filter: grayscale(.4); }
+.lock-note { margin-top: 1.2rem; font: italic 400 clamp(1rem, 3.2vw, 1.2rem) var(--serif); color: var(--blush); }
+
+/* ===== RESPONSIVE: all screen sizes ===== */
+@media (max-width: 380px) {            /* small phones */
+  .count div { min-width: 3.2rem; padding: .5rem .2rem; }
+  .count small { font-size: .65rem; }
+  .invite-card { border-radius: 170px 170px 14px 14px; }
+  .btn { padding: .85rem 1.5rem; }
+}
+@media (min-width: 768px) {            /* tablets */
+  .envelope { width: 460px; }
+  .teaser { margin-bottom: 3.5rem; } .tap-hint { margin-top: 3.5rem; }
+}
+@media (min-width: 1400px) {           /* large screens */
+  .envelope { width: 520px; } .invite-card { max-width: 580px; }
+  .roller { width: 600px; }
+}
+@media (max-height: 560px) and (orientation: landscape) {   /* phones turned sideways */
+  .stage { padding: 4rem 1rem 1rem; }
+  .envelope { width: min(50vw, 300px); }
+  .teaser { margin-bottom: 1rem; } .tap-hint { margin-top: 1rem; }
+  .roller { width: min(70vh, 340px); }
+  .invite { place-items: start center; padding-top: 4rem; }
+  .invite-card { border-radius: 120px 120px 14px 14px; padding-top: 2rem; }
+}
+
+/* hold every animation until the page is fully loaded */
+body:not(.start) .intro *, body:not(.start) .stage * { animation-play-state: paused !important; }

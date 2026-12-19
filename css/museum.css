@@ -1,0 +1,91 @@
+/* ============ MUSEUM PAGE ============ */
+.museum-hero { min-height: 70vh; display: grid; place-content: center; text-align: center; padding: 6rem 1.2rem 2rem; }
+.museum-title { font-size: clamp(2.4rem, 9vw, 5.5rem); }
+.museum-intro { font: italic 400 clamp(1.15rem, 3.5vw, 1.5rem) var(--serif); color: #f3c9cc; max-width: 34rem; margin: 1rem auto 0; }
+
+/* --- the gallery wall --- */
+.exhibits { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 5rem 3rem;
+            max-width: 1100px; margin: 2rem auto 0; padding: 3rem 1.5rem; }
+.exhibit { position: relative; text-align: center; opacity: 0; transform: translateY(50px);
+           transition: opacity 1s, transform 1.2s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * .12s); }
+.exhibit.in { opacity: 1; transform: none; }
+.exhibit::before { content: ""; position: absolute; z-index: -1; left: 50%; top: -4rem; width: 150%; height: 130%; translate: -50% 0;
+                   background: radial-gradient(ellipse at top, #fff4d62e, transparent 60%); pointer-events: none; }
+
+/* gold frame that hangs, sways, and tilts */
+.frame { position: relative; width: 82%; padding: 14px; border: 0; border-radius: 6px; cursor: zoom-in;
+  background: linear-gradient(135deg, #f5dca5, #b8904f 30%, #f5dca5 55%, #8a6a35 80%, #f5dca5);
+  box-shadow: inset 0 0 0 3px #8a6a35, inset 0 0 0 6px #f5dca588, 0 25px 50px #000b;
+  transform-origin: top center; transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .3s; animation: swing 7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.3s); }
+@keyframes swing { from { rotate: -1.5deg; } to { rotate: 1.5deg; } }
+.frame::before { content: ""; position: absolute; left: 50%; top: -34px; width: 80px; height: 36px; translate: -50% 0;
+  background: linear-gradient(to top right, transparent calc(50% - 1px), #e9c98bbb 50%, transparent calc(50% + 1px)) left / 50% 100% no-repeat,
+              linear-gradient(to top left, transparent calc(50% - 1px), #e9c98bbb 50%, transparent calc(50% + 1px)) right / 50% 100% no-repeat; }
+.art { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; display: grid; place-content: center; gap: .6rem;
+       background: radial-gradient(circle at 50% 40%, #3a2f7a, #0a1033); box-shadow: inset 0 0 30px #000a; }
+.art .icon { font-size: clamp(3rem, 10vw, 4.5rem); filter: drop-shadow(0 0 20px #e9c98b66); }
+.art .ph { font-size: .75rem; color: var(--blush); opacity: .7; }
+.art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* cream museum label */
+.placard { max-width: 85%; margin: 1.6rem auto 0; padding: .9rem 1.1rem; text-align: left; border-radius: 3px;
+           background: var(--cream); color: #2a2440; box-shadow: 0 10px 24px #0007; font-family: var(--serif); }
+.placard small { font: 500 .75rem var(--sans); color: #b76e79; }
+.placard h3 { font-size: 1.4rem; margin: .1rem 0; }
+.placard .medium { font-style: italic; color: #6a5a7a; margin-bottom: .4rem; }
+.placard p { line-height: 1.5; font-size: 1.05rem; }
+
+/* --- close-up view --- */
+.lightbox { border: 0; padding: 1rem; background: transparent; width: 100%; max-width: 560px; color: inherit; }
+.lightbox::backdrop { background: #0a1033e8; backdrop-filter: blur(8px); }
+.lightbox[open] .box-inner { animation: boxIn .6s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes boxIn { from { opacity: 0; transform: scale(.7); } }
+.box-inner .art { width: min(100%, 50vh); margin: 0 auto; border: 12px solid #c9a061; box-shadow: 0 0 60px #e9c98b55; }
+.box-inner .placard { max-width: 100%; }
+.close { position: fixed; top: 1rem; right: 1rem; width: 48px; height: 48px; border-radius: 50%; cursor: pointer;
+         border: 1px solid #e9c98b66; background: #0a1033; color: var(--gold); font-size: 1.3rem; }
+
+/* --- MEMORY LANE --- */
+.lane-section { text-align: center; padding: 5rem 0 2rem; overflow: hidden; }
+.lane-section h2 { font-size: clamp(2rem, 7vw, 3.5rem); padding: 0 1rem; }
+.lane-intro { font: italic 400 clamp(1.15rem, 3.5vw, 1.5rem) var(--serif); color: #f3c9cc; margin-top: .6rem; }
+.lane { position: relative; margin-top: 3rem; }
+.lane svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.road { fill: none; stroke: #e9c98b44; stroke-width: 2; stroke-dasharray: 2 12; stroke-linecap: round; }
+.glow { fill: none; stroke: url(#laneGrad); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 6px #e9c98b); }
+.step { fill: #f3c9cc; opacity: 0; animation: stepIn .8s forwards; }
+@keyframes stepIn { to { opacity: .5; } }
+.orb { fill: #fff4d6; filter: drop-shadow(0 0 10px #e9c98b) drop-shadow(0 0 24px #d48c98); }
+
+/* each memory stop */
+.stop { position: relative; z-index: 1; min-height: 80vh; display: flex; align-items: center; padding: 0 5%; }
+.stop:nth-of-type(even) { justify-content: flex-end; }
+.memory { position: relative; width: min(88%, 440px); padding: 2.4rem 1.8rem 2rem; text-align: left; border-radius: 22px;
+  background: linear-gradient(160deg, #ffffff17, #ffffff05); border: 1px solid #e9c98b44; backdrop-filter: blur(10px);
+  box-shadow: 0 30px 60px #0008, inset 0 1px 0 #fff2;
+  opacity: 0; filter: blur(14px); transform: perspective(900px) rotateY(var(--ry, 35deg)) translateZ(-240px) scale(.85);
+  transition: opacity 1.2s, filter 1.2s, transform 1.6s cubic-bezier(.2,.8,.2,1); }
+.stop:nth-of-type(even) .memory { --ry: -35deg; }
+.stop.in .memory { opacity: 1; filter: none; transform: none; }
+.lantern { position: absolute; top: -17px; left: 1.6rem; width: 34px; height: 34px; border-radius: 50%;
+  background: radial-gradient(circle, #fff4d6, #e9c98b 40%, transparent 70%); opacity: .2; transition: opacity 1s .6s, box-shadow 1s .6s; }
+.stop.in .lantern { opacity: 1; box-shadow: 0 0 40px 12px #e9c98b55; }
+.memory .when { font: italic 400 1.05rem var(--serif); color: #f3c9cc; }
+.memory h3 { font: 700 clamp(1.3rem, 4.5vw, 1.8rem) var(--script); color: var(--gold); margin: .3rem 0 .8rem; }
+.memory p { font: 400 clamp(1.1rem, 3.4vw, 1.3rem) / 1.6 var(--serif); }
+.w { display: inline-block; opacity: 0; filter: blur(6px); transform: translateY(8px);
+     transition: opacity .6s, filter .6s, transform .6s; transition-delay: calc(var(--w) * 45ms + .9s); }
+.stop.in .w { opacity: 1; filter: none; transform: none; }
+.museum-next { text-align: center; padding: 2rem 1rem 6rem; }
+
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 700px) {
+  .stop, .stop:nth-of-type(even) { justify-content: center; min-height: 70vh; }
+  .memory { width: 92%; }
+}
+@media (min-width: 1400px) { .exhibits { max-width: 1300px; } }
+
+.placard { text-align: center; min-width: 60%; display: inline-block; }
+.art .icon { color: var(--gold); }

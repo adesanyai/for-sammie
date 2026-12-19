@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Little Museum</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75'>🌙</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Figtree:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/museum.css">
+</head>
+<body class="rose-gold">
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <header class="museum-hero">
+    <h1 class="script museum-title letters" data-text="title"></h1>
+    <p class="museum-intro" data-text="intro"></p>
+  </header>
+
+  <main>
+    <section class="exhibits" aria-label="Exhibits"></section>
+
+        <section class="lane-section">
+      <h2 class="script gold-shimmer" data-text="laneTitle"></h2>
+      <p class="lane-intro" data-text="laneIntro"></p>
+      <div class="lane">
+        <svg aria-hidden="true">
+          <defs>
+            <linearGradient id="laneGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e9c98b"/><stop offset="1" stop-color="#d48c98"/>
+            </linearGradient>
+          </defs>
+          <path class="road"/><path class="glow"/><g class="steps"></g><circle class="orb" r="7"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="museum-next"><a class="btn" href="letter.html" data-text="next"></a></div>
+  </main>
+
+  <dialog class="lightbox" aria-label="Exhibit close-up">
+    <button class="close" aria-label="Close">✕</button>
+    <div class="box-inner"></div>
+  </dialog>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/museum.js"></script>
+</body>
+</html>

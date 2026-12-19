@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Letter for Samiat</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='75'>🌙</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Figtree:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/letter.css">
+</head>
+<body class="rose-gold">
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <!-- PART 1: the folded letter -->
+  <main class="fold-stage">
+    <p class="fold-hint" data-text="hint"></p>
+    <div class="sheet">
+      <div class="panel top"></div>
+      <div class="panel mid"></div>
+      <div class="panel bot"></div>
+      <button class="unfold" aria-label="Unfold the letter">☾</button>
+    </div>
+  </main>
+
+  <!-- PART 2: the open letter -->
+  <article class="letter">
+    <div class="paper">
+      <h1 class="greet" data-text="greeting"></h1>
+      <div class="letter-body"></div>
+      <p class="reveal" data-text="prayersIntro"></p>
+      <ul class="prayers reveal"></ul>
+      <p class="ameen reveal" data-text="ameen"></p>
+      <p class="reveal" data-text="closing"></p>
+      <p class="signoff reveal" data-text="signoff"></p>
+      <p class="from reveal"></p>
+    </div>
+    <div class="letter-next"><a class="btn" href="funroom.html" data-text="next"></a></div>
+  </article>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/letter.js"></script>
+</body>
+</html>
