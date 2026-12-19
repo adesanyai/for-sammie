@@ -123,9 +123,9 @@ const SITE = {
     hintBtn: "Need a hint?",
     starHints: [
       "Look near the page title 👀",
-      "Check the top corner of the waiting room ⏳",
       "Peek beside the gift 🎁",
       "Something’s hiding near the balloons 🎈",
+      "The last one is hiding at the very bottom ⭐",
     ],
     hiddenPhoto: "images/samo7.jpg",
     hiddenCaption: "Found you ✦",

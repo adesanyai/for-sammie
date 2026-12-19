@@ -19,7 +19,7 @@ gift.onclick = () => {
 };
 
 /* ---------- 3. Hidden stars [section, top, left] ---------- */
-const starSpots = [[".fun-hero", "72%", "8%"], [".wait-room", "6%", "88%"], [".gift-room", "84%", "5%"], [".game-room", "3%", "4%"]];
+const starSpots = [[".fun-hero", "72%", "8%"], [".gift-room", "84%", "5%"], [".game-room", "3%", "4%"], [".hidden-room", "86%", "90%"]];
 const starButtons = [];
 let found = 0;
 starSpots.forEach(([where, top, left]) => {
