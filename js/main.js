@@ -58,27 +58,29 @@ menuBtn.onclick = () => {
 
 /* Lock: pages open only when BOTH her phone's clock AND the internet's clock say it's her birthday */
 const birthdayStart = new Date(SITE.birthday + "T00:00:00+01:00");   // midnight, Nigeria time
-let serverOffset = null;                                            // internet time minus phone time
-async function getServerOffset() {
+let internetBase = null, perfBase = 0;       // real time from the server + the stopwatch reading when we got it
+function internetNow() { return internetBase + (performance.now() - perfBase); }   // stopwatch can't be changed in settings
+async function syncInternetTime() {
   try {
     const r = await fetch(location.href, { method: "HEAD", cache: "no-store" });
-    const d = new Date(r.headers.get("Date"));
-    if (!isNaN(d)) serverOffset = d - Date.now();
-  } catch {}                                                        // no internet → stays null
+    const d = new Date(r.headers.get("Date")).getTime();
+    if (!isNaN(d)) { internetBase = d; perfBase = performance.now(); }
+  } catch {}                                 // no internet → stays locked
 }
 function isUnlocked() {
   if (SITE.testMode) return true;
-  if (serverOffset === null) return false;                          // couldn't check → stay locked
-  const phoneSays = Date.now() >= birthdayStart;
-  const internetSays = Date.now() + serverOffset >= birthdayStart;
-  return phoneSays && internetSays;                                  // both must agree
+  if (internetBase === null) return false;   // couldn't check → stay locked
+  return Date.now() >= birthdayStart && internetNow() >= birthdayStart;   // both must agree
 }
-const lockReady = getServerOffset().then(() => {
-  if (!isUnlocked()) {
-    if (here !== "index.html") location.replace("index.html");
-    menu.querySelectorAll("a:not([href='index.html'])").forEach(a => a.remove());
-  }
-});
+function enforceLock() {
+  if (isUnlocked()) return;
+  if (here !== "index.html") location.replace("index.html");
+  menu.querySelectorAll("a:not([href='index.html'])").forEach(a => a.remove());
+}
+const lockReady = syncInternetTime().then(enforceLock);
+// re-check the real time whenever she comes back to the page, and every minute
+document.addEventListener("visibilitychange", () => { if (!document.hidden) syncInternetTime().then(enforceLock); });
+setInterval(() => syncInternetTime().then(enforceLock), 60000);
 
 function confetti(count = 160) {     // confetti cannons from both sides
   if (calm) return;
